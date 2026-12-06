@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b2d">
+<title>Soaleheen — Weather, made personal</title>
+<style>
+:root{--bg:#0b1424;--panel:#142238;--panel2:#1a2b43;--text:#f4f7fb;--muted:#a8b6c9;--accent:#a7d8ff;--line:rgba(255,255,255,.09);--sun:#ffd78a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1d3852 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{max-width:1120px;margin:auto;padding:28px 22px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:42px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.5px;font-size:20px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#b8e3ff,#6caedb);display:grid;place-items:center;color:#102239;font-size:23px}.tag{color:var(--muted);font-size:12px;letter-spacing:1.5px;text-transform:uppercase}.location-btn,.search button{border:1px solid var(--line);background:#20344e;color:var(--text);border-radius:12px;padding:11px 15px;cursor:pointer;font:inherit}.location-btn:hover,.search button:hover{background:#2a4666}.intro{margin-bottom:28px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:750}.intro h1{font-size:clamp(34px,6vw,58px);letter-spacing:-2px;line-height:1.06;margin:10px 0 12px}.intro p{color:var(--muted);margin:0;max-width:570px}.search{display:flex;gap:10px;max-width:590px;margin:25px 0 28px}.search input{min-width:0;flex:1;background:#14243a;border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--text);font:inherit;outline:none}.search input:focus{border-color:#8dc9f4}.search button{background:#b5ddf7;color:#102239;border:0;font-weight:700;padding-inline:20px}.status{min-height:22px;color:var(--muted);font-size:13px;margin-top:-17px;margin-bottom:15px}
+.grid{display:grid;grid-template-columns:1.3fr .9fr;gap:16px}.card{background:linear-gradient(145deg,rgba(26,44,68,.96),rgba(17,31,50,.96));border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:0 15px 45px rgba(0,0,0,.12)}.card-label{font-size:11px;letter-spacing:1.5px;color:var(--muted);font-weight:750}.current{min-height:290px;position:relative;overflow:hidden}.current:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;right:-65px;top:35px;background:radial-gradient(circle,rgba(137,198,235,.17),transparent 68%);pointer-events:none}.place{font-size:22px;font-weight:700;margin-top:13px}.date{color:var(--muted);font-size:13px}.temp-line{display:flex;align-items:center;gap:18px;margin:18px 0 8px}.temp{font-size:76px;line-height:1;font-weight:650;letter-spacing:-5px}.weather-icon{font-size:53px}.condition{font-size:17px;font-weight:650}.feels{color:var(--muted);font-size:13px;margin-top:3px}.sun-times{display:flex;gap:28px;margin-top:22px;color:var(--muted);font-size:13px}.sun-times b{display:block;color:var(--text);font-size:14px;margin-top:3px}.overview{display:flex;flex-direction:column;justify-content:space-between}.overview h2,.section-head h2{font-size:20px;margin:8px 0 5px;letter-spacing:-.5px}.overview p{color:var(--muted);margin:0;font-size:13px}.overview .big-note{font-size:15px;color:#e3edf8;margin-top:15px;line-height:1.7}
+.section{margin-top:17px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:0 2px 13px}.section-head h2{margin:3px 0 0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{background:#14243a;border:1px solid var(--line);border-radius:16px;padding:17px}.metric .emoji{font-size:20px}.metric span{display:block;color:var(--muted);font-size:12px;margin-top:9px}.metric strong{display:block;font-size:22px;margin-top:2px}.hourly{display:grid;grid-template-columns:repeat(8,minmax(74px,1fr));gap:9px;overflow-x:auto;padding-bottom:5px}.hour{background:#14243a;border:1px solid var(--line);border-radius:15px;text-align:center;padding:13px 8px}.hour time{font-size:12px;color:var(--muted)}.hour .ico{font-size:22px;margin:8px 0}.hour b{font-size:16px}.days{display:grid;grid-template-columns:repeat(7,minmax(90px,1fr));gap:9px;overflow-x:auto;padding-bottom:5px}.day{background:#14243a;border:1px solid var(--line);border-radius:15px;text-align:center;padding:13px 8px}.day .dow{font-size:12px;color:var(--muted)}.day .ico{font-size:22px;margin:8px 0}.day b{font-size:15px}.day small{display:block;color:var(--muted);margin-top:4px}.footer{color:#8293a9;text-align:center;font-size:12px;margin-top:30px}.loading{opacity:.6}.error{color:#ffb7a9}
+@media(max-width:760px){.wrap{padding:20px 15px 36px}.top{margin-bottom:34px}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.current{min-height:275px}.intro h1{letter-spacing:-1.5px}.hourly,.days{grid-template-columns:repeat(7,88px)}}
+@media(max-width:420px){.tag{display:none}.location-btn{font-size:12px;padding:10px}.search{gap:7px}.search button{padding-inline:14px}.card{padding:18px}.temp{font-size:66px}.metrics{gap:8px}.metric{padding:13px}.metric strong{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">☁</div><div>soaleheen<span style="color:#9ed6ff">.</span><div class="tag">Your weather companion</div></div></div>
+  <button class="location-btn" id="locBtn">⌖ Use my location</button>
+</header>
+<main>
+  <div class="intro"><div class="eyebrow">A LITTLE CLOSER TO THE SKY</div><h1>Weather, without<br>the guesswork.</h1><p>Know what the day has in store. Search a city or let your location do the work.</p></div>
+  <form class="search" id="searchForm"><input id="cityInput" placeholder="Search a city — e.g. Karachi" aria-label="Search city"><button type="submit">Find weather →</button></form>
+  <div class="status" id="status" aria-live="polite">Getting the latest weather…</div>
+  <div class="grid">
+    <section class="card current">
+      <div class="card-label">RIGHT NOW</div><div class="place" id="place">Karachi, Pakistan</div><div class="date" id="dateText">Local conditions</div>
+      <div class="temp-line"><div class="temp" id="temp">--°</div><div class="weather-icon" id="icon">☀️</div></div>
+      <div class="condition" id="condition">Checking the sky…</div><div class="feels" id="feels">Feels like --°C</div>
+      <div class="sun-times"><div>🌅 Sunrise<b id="sunrise">--:--</b></div><div>🌇 Sunset<b id="sunset">--:--</b></div></div>
+    </section>
+    <section class="card overview"><div><div class="card-label">THE DAY AT A GLANCE</div><h2>A quick read on today</h2><p>Small details that help you plan the day.</p><div class="big-note" id="summary">Your weather summary will appear here once the latest conditions load.</div></div><div style="color:var(--muted);font-size:12px">Updated with live forecast data</div></section>
+  </div>
+  <section class="section"><div class="section-head"><div><div class="card-label">OUTSIDE, RIGHT NOW</div><h2>Weather details</h2></div></div>
+    <div class="metrics">
+      <div class="metric"><div class="emoji">💧</div><span>Humidity</span><strong id="humidity">--%</strong></div>
+      <div class="metric"><div class="emoji">💨</div><span>Wind speed</span><strong id="wind">-- km/h</strong></div>
+      <div class="metric"><div class="emoji">🌡️</div><span>Pressure</span><strong id="pressure">-- hPa</strong></div>
+      <div class="metric"><div class="emoji">👁️</div><span>Visibility</span><strong id="visibility">-- km</strong></div>
+      <div class="metric"><div class="emoji">☀️</div><span>UV index</span><strong id="uv">--</strong></div>
+      <div class="metric"><div class="emoji">🌧️</div><span>Rain today</span><strong id="rain">-- mm</strong></div>
+    </div>
+  </section>
+  <section class="section"><div class="section-head"><div><div class="card-label">THE NEXT FEW HOURS</div><h2>Hourly outlook</h2></div></div><div class="hourly" id="hourly"></div></section>
+  <section class="section"><div class="section-head"><div><div class="card-label">AHEAD OF YOU</div><h2>Next 7 days</h2></div></div><div class="days" id="days"></div></section>
+</main>
+<footer class="footer">Made with care by Soaleheen · Weather data by Open-Meteo</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const codes={0:["Clear sky","☀️"],1:["Mainly clear","🌤️"],2:["Partly cloudy","⛅"],3:["Overcast","☁️"],45:["Foggy","🌫️"],48:["Rime fog","🌫️"],51:["Light drizzle","🌦️"],53:["Drizzle","🌦️"],55:["Heavy drizzle","🌧️"],56:["Freezing drizzle","🌧️"],57:["Freezing drizzle","🌧️"],61:["Light rain","🌦️"],63:["Rain","🌧️"],65:["Heavy rain","🌧️"],66:["Freezing rain","🌧️"],67:["Freezing rain","🌧️"],71:["Light snow","🌨️"],73:["Snow","❄️"],75:["Heavy snow","🌨️"],77:["Snow grains","🌨️"],80:["Rain showers","🌦️"],81:["Rain showers","🌧️"],82:["Heavy showers","🌧️"],85:["Snow showers","🌨️"],86:["Heavy snow showers","🌨️"],95:["Thunderstorm","⛈️"],96:["Thunderstorm with hail","⛈️"],99:["Thunderstorm with hail","⛈️"]};
+function weather(code){return codes[code]||["Weather conditions","🌤️"]}
+function time(s){return s?s.slice(11,16):"--:--"}
+function day(s){return new Date(s+"T12:00:00").toLocaleDateString(undefined,{weekday:"short"})}
+function setStatus(s,error=false){$("status").textContent=s;$("status").className="status"+(error?" error":"")}
+async function loadWeather(lat,lon,name){
+ setStatus("Finding the latest forecast…");
+ try{
+  const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,pressure_msl,wind_speed_10m,visibility&hourly=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_sum&timezone=auto&forecast_days=7`;
+  const r=await fetch(url);if(!r.ok)throw new Error("Weather service is unavailable right now.");const d=await r.json();const c=d.current,now=weather(c.weather_code);
+  $("place").textContent=name;$("dateText").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+  $("temp").textContent=Math.round(c.temperature_2m)+"°";$("icon").textContent=now[1];$("condition").textContent=now[0];$("feels").textContent=`Feels like ${Math.round(c.apparent_temperature)}°C`;
+  $("humidity").textContent=c.relative_humidity_2m+"%";$("wind").textContent=Math.round(c.wind_speed_10m)+" km/h";$("pressure").textContent=Math.round(c.pressure_msl)+" hPa";$("visibility").textContent=(c.visibility/1000).toFixed(1)+" km";$("rain").textContent=d.daily.precipitation_sum[0]+" mm";$("uv").textContent=d.daily.uv_index_max[0].toFixed(1);
+  $("sunrise").textContent=time(d.daily.sunrise[0]);$("sunset").textContent=time(d.daily.sunset[0]);
+  const hi=Math.round(d.daily.temperature_2m_max[0]),lo=Math.round(d.daily.temperature_2m_min[0]);
+  $("summary").textContent=`It's ${now[0].toLowerCase()} in ${name}, with a current temperature of ${Math.round(c.temperature_2m)}°C. Today is expected to range from ${lo}° to ${hi}°C. ${c.wind_speed_10m>25?"It may feel breezy outside.":"Have a look at the hourly outlook before heading out."}`;
+  const h=$("hourly");h.innerHTML="";let start=d.hourly.time.findIndex(t=>t>=c.time);if(start<0)start=0;
+  for(let i=start;i<Math.min(start+8,d.hourly.time.length);i++){const w=weather(d.hourly.weather_code[i]);h.insertAdjacentHTML("beforeend",`<div class="hour"><time>${time(d.hourly.time[i])}</time><div class="ico">${w[1]}</div><b>${Math.round(d.hourly.temperature_2m[i])}°</b></div>`)}
+  const days=$("days");days.innerHTML="";for(let i=0;i<7;i++){const w=weather(d.daily.weather_code[i]);days.insertAdjacentHTML("beforeend",`<div class="day"><div class="dow">${i===0?"Today":day(d.daily.time[i])}</div><div class="ico">${w[1]}</div><b>${Math.round(d.daily.temperature_2m_max[i])}°</b><small>${Math.round(d.daily.temperature_2m_min[i])}° low</small></div>`)}
+  setStatus("Live forecast loaded · Local time");
+ }catch(e){setStatus(e.message||"Couldn't load weather. Please try again.",true)}
+}
+async function searchCity(q){
+ if(!q.trim())return;setStatus("Looking up "+q+"…");
+ try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=en&format=json`);const d=await r.json();if(!d.results?.length)throw new Error("Couldn't find that city. Try another spelling.");const p=d.results[0];loadWeather(p.latitude,p.longitude,[p.name,p.admin1,p.country].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(", "));}
+ catch(e){setStatus(e.message,true)}
+}
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();searchCity($("cityInput").value)});
+$("locBtn").addEventListener("click",()=>{if(!navigator.geolocation){setStatus("Location isn't available in this browser.",true);return}setStatus("Waiting for your location…");navigator.geolocation.getCurrentPosition(async p=>{try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/reverse?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&language=en&format=json`);const d=await r.json();const x=d.results?.[0];loadWeather(p.coords.latitude,p.coords.longitude,x?[x.name,x.country].filter(Boolean).join(", "):"Your location")}catch{loadWeather(p.coords.latitude,p.coords.longitude,"Your location")}},()=>setStatus("Location permission wasn't granted. Search for a city instead.",true),{timeout:10000})});
+searchCity("Karachi");
+</script>
+</body></html>
